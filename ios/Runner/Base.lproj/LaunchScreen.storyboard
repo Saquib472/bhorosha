@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES">
+    <scenes>
+        <!-- Launch Screen -->
+        <scene sceneID="splash">
+            <objects>
+                <viewController id="launch" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="mainView">
+                        <!-- Background Color -->
+                        <color key="backgroundColor" red="0.59" green="0.82" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        
+                        <!-- Centered Logo -->
+                        <subviews>
+                            <imageView contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" image="wbsedcl_bhorosha_logo" id="logoImage"/>
+                        </subviews>
+                        
+                        <!-- Constraints -->
+                        <constraints>
+                            <constraint firstItem="logoImage" firstAttribute="centerX" secondItem="mainView" secondAttribute="centerX" id="centerX"/>
+                            <constraint firstItem="logoImage" firstAttribute="centerY" secondItem="mainView" secondAttribute="centerY" id="centerY"/>
+                            <constraint firstItem="logoImage" firstAttribute="width" secondItem="mainView" secondAttribute="width" multiplier="0.5" id="width"/>
+                        </constraints>
+                    </view>
+                </viewController>
+            </objects>
+        </scene>
+    </scenes>
+</document>

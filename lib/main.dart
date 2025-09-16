@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 void main() {
+  // Keep splash until Flutter finishes setup
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
   runApp(const MyApp());
 }
 
@@ -28,23 +33,44 @@ class WebViewApp extends StatefulWidget {
 
 class _WebViewAppState extends State<WebViewApp> {
   late final WebViewController _controller;
+  bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      // Remove blue background (was duplicating splash)
-      // ..setBackgroundColor(const Color(0xFF97D2FF))
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageFinished: (url) {
+            setState(() {
+              _isLoading = false;
+              FlutterNativeSplash.remove(); // remove native splash when ready
+            });
+          },
+        ),
+      )
       ..loadRequest(Uri.parse('https://epension.wbsedcl.in'));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // background defaults to white, so no fake splash shows
-      body: SafeArea(
-        child: WebViewWidget(controller: _controller),
+      body: Stack(
+        children: [
+          SafeArea(child: WebViewWidget(controller: _controller)),
+
+          if (_isLoading)
+            Container(
+              color: const Color(0xFF97D2FF),
+              child: Center(
+                child: Image.asset(
+                  'assets/splash_logo.png',
+                  width: 150,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

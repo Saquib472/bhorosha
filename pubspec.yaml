@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   webview_flutter: ^4.9.0
+  flutter_native_splash: ^2.4.0
 
 dev_dependencies:
   flutter_test:
@@ -20,16 +21,27 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/wbsedcl_bhorosha_Logo.png
+    - assets/splash_logo.png
 
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/wbsedcl_bhorosha_Logo.png"
+  image_path: "assets/app_icon.png"
 
   # Adaptive icon setup for Android 8.0+
   adaptive_icon_background: "#97d2ff"   # Same as your splash color
-  adaptive_icon_foreground: "assets/wbsedcl_bhorosha_Logo.png"
+  adaptive_icon_foreground: "assets/app_icon.png"
 
   min_sdk_android: 21
   remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#97D2FF"                   # Background color of splash
+  image: assets/splash_logo.png   # Path to your logo
+  android: true
+  ios: true
+  web: false
+
+  android_12:
+    color: "#97D2FF"
+    image: assets/splash_logo.png
